@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hosein Taleghani | HSE</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-Variable-font-face.css">
+<style>
+
+:root{--lake:#081624;--cloud:#eef4f8;--mist:#a8bccd;--leaf:#c4de5a;--sun:#ffd58a}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--lake);color:var(--cloud);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9}
+html[lang=fa] .en,html[lang=en] .fa{display:none}a{color:var(--leaf)}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+nav{position:fixed;inset:0 0 auto;height:64px;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:0 24px;background:#0a121ccc;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #ffffff14}
+nav>b{font-family:'Playfair Display',serif;font-size:20px;color:#56c2e6}nav span{display:flex;gap:14px;align-items:center}nav button{background:none;border:0;color:var(--cloud)}
+#burger i{display:block;width:24px;height:2px;margin:5px 0;background:var(--cloud)}
+#menu{display:none;position:absolute;top:64px;inset-inline:0;list-style:none;background:#0a121cf5;padding:8px 24px}#menu.open{display:block}#menu a{display:block;padding:8px 0;color:var(--cloud);text-decoration:none}
+.hero{position:relative;isolation:isolate;padding:84px 24px 24px;max-width:700px;margin:auto}
+.hero::before{content:'';position:absolute;z-index:-1;top:64px;inset-inline:0;aspect-ratio:864/1239;background:linear-gradient(#08162400 40%,#08162488 68%,#081624 100%),url(img/space.webp) center/cover}
+.avatar{width:min(52vw,270px);aspect-ratio:1;margin:12px auto 0;border-radius:50%;overflow:hidden;border:4px solid #56c2e6aa;box-shadow:0 0 0 8px #56c2e622,0 16px 50px #000a}.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.copy{margin-top:36px;text-shadow:0 2px 14px #000c}.tag{display:inline-block;font-family:ui-monospace,monospace;font-size:13px;color:#56c2e6;background:#0a1a2ad9;border:1px solid #56c2e64d;border-radius:2px;padding:4px 14px}
+h1{font-family:'Playfair Display',Vazirmatn,serif;font-size:clamp(46px,14vw,70px);line-height:1.2;margin:10px 0}h1 em{font-style:normal;color:#56c2e6}
+.role{font-size:17px}.role strong{color:var(--sun)}.bio{color:#c3d2de;margin:14px 0 22px}
+.btn{display:inline-block;padding:8px 20px;border:1px solid #ffffff55;border-radius:3px;color:#fff;text-decoration:none;text-shadow:none}.btn.main{background:#2e86ab;border-color:#2e86ab}
+.stats{display:flex;gap:28px;margin-top:26px;color:var(--mist);font-size:14px}.stats b{display:block;font-size:24px;color:var(--sun)}
+section{scroll-margin-top:70px}
+main{max-width:980px;margin:auto;padding:0 20px}section{padding:44px 0 8px}h2{font-size:28px;margin-bottom:18px}
+.work{display:grid;gap:40px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.shot{display:block;width:100%;aspect-ratio:4/3;padding:0;border:0;border-radius:18px;overflow:hidden;background:#102437;box-shadow:0 18px 40px #0007;transition:transform .15s}
+.shot:active{transform:scale(.97)}.shot img{width:100%;height:100%;object-fit:cover;display:block}
+article h3{margin-top:12px;font-size:20px}article p{color:var(--mist)}
+dt{font-weight:700;color:var(--sun)}dd{color:var(--mist);margin-bottom:14px;text-align:start}html[lang=fa] dd{text-align:right}
+footer{padding:40px 0;color:var(--mist);text-align:center}
+dialog{margin:auto;border:0;background:none;width:100vw;max-width:100vw;max-height:100vh;overflow:auto;text-align:center}dialog::backdrop{background:#000e}dialog img{max-width:100%;max-height:92vh}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shot{transition:none}}
+@media (prefers-reduced-transparency:reduce){#lang{background:var(--lake);backdrop-filter:none}}
+</style></head><body>
+<nav><b dir="ltr">Hosein Taleghani</b><span><button id="lang">EN</button><button id="burger" aria-label="منو" aria-expanded="false"><i></i><i></i><i></i></button></span>
+<ul id="menu"><li><a href="#projects"><span class="fa">پروژه‌ها</span><span class="en">Projects</span></a></li><li><a href="#skills"><span class="fa">مهارت‌ها</span><span class="en">Skills</span></a></li><li><a href="#contact"><span class="fa">تماس</span><span class="en">Contact</span></a></li></ul></nav>
+<header class="hero">
+<div class="avatar"><img src="img/face.webp" alt="حسین طالقانی"></div>
+<div class="copy">
+<p class="tag" dir="ltr">HSE · Safety · Firefighting</p>
+<h1><span class="fa">حسین<br><em>طالقانی</em></span><span class="en">Hosein<br><em>Taleghani</em></span></h1>
+<p class="role"><span class="fa">کارشناس و سرپرست ایمنی · <strong>HSE</strong></span><span class="en">HSE Specialist · <strong>Safety Supervisor</strong></span></p>
+<p class="bio"><span class="fa">تجربهٔ کارگاه را به سیستم‌ها و ابزارهای دیجیتال ایمنی تبدیل می‌کنم؛ از TBM و JSA و PPE تا داشبورد گزارش و پیگیری اقدام‌ها.</span><span class="en">I turn site experience into safety systems and digital tools, from TBM, JSA and PPE to reporting and action-tracking dashboards.</span></p>
+<p><a class="btn main" href="#projects"><span class="fa">مشاهدهٔ پروژه‌ها</span><span class="en">View projects</span></a> <a class="btn" href="#contact"><span class="fa">تماس</span><span class="en">Contact</span></a></p>
+<div class="stats"><div><b><span class="fa">+۱۴</span><span class="en">14+</span></b><span class="fa">سال تجربه</span><span class="en">years</span></div><div><b>NEBOSH</b><span class="fa">دورهٔ آموزشی</span><span class="en">course</span></div><div><b><span class="fa">۸</span><span class="en">8</span></b><span class="fa">پروژه</span><span class="en">projects</span></div></div>
+</div></header>
+<main>
+<section id="projects"><h2><span class="fa">پروژه‌ها</span><span class="en">Projects</span></h2><div class="work"><article><button class="shot" data-src="img/app.webp" aria-label="بزرگ‌نمایی تصویر"><img src="img/app.webp" alt="" loading="lazy"></button><h3>NUVEX HSE</h3><p><span class="fa">اپ ایمنی کارگاه با TBM، ماتریس، JSA و PPE.</span><span class="en">Site safety app with TBM, matrices, JSA and PPE.</span></p></article><article><button class="shot" data-src="img/web.webp" aria-label="بزرگ‌نمایی تصویر"><img src="img/web.webp" alt="" loading="lazy"></button><h3><span class="fa">سایت NUVEX HSE</span><span class="en">NUVEX HSE website</span></h3><p><span class="fa">خدمات ایمنی و کاتالوگ تجهیزات.</span><span class="en">Safety services and equipment catalogue.</span></p><a href="https://taleghani-hse-kit.pages.dev/" dir="ltr">Live site</a></article><article><button class="shot" data-src="img/report.webp" aria-label="بزرگ‌نمایی تصویر"><img src="img/report.webp" alt="" loading="lazy"></button><h3><span class="fa">گزارش و داشبورد HSE کارگاه</span><span class="en">Site HSE reporting dashboard</span></h3><p><span class="fa">همهٔ گزارش‌ها و اقدام‌ها در یک داشبورد.</span><span class="en">All reports and actions in one dashboard.</span></p></article><article><button class="shot" data-src="img/mind.webp" aria-label="بزرگ‌نمایی تصویر"><img src="img/mind.webp" alt="" loading="lazy"></button><h3>HSE Mind</h3><p><span class="fa">ساخت TBM از پنج محور: مواد، تجهیزات، محیط، افراد و کار.</span><span class="en">Builds TBMs from material, equipment, environment, people and task.</span></p></article><article><button class="shot" data-src="img/health.webp" aria-label="بزرگ‌نمایی تصویر"><img src="img/health.webp" alt="" loading="lazy"></button><h3>HealthCore</h3><p><span class="fa">مدیریت طب کار برای شرکت‌ها، با نمای جدا برای هر نقش.</span><span class="en">Occupational health for companies, with a view per role.</span></p></article><article><button class="shot" data-src="img/tank.webp" aria-label="بزرگ‌نمایی تصویر"><img src="img/tank.webp" alt="" loading="lazy"></button><h3>NUVEX Tank</h3><p><span class="fa">موجودی و کیفیت مخازن کارخانه در یک نگاه.</span><span class="en">Plant tank stock and quality at a glance.</span></p></article><article><button class="shot" data-src="img/doran.webp" aria-label="بزرگ‌نمایی تصویر"><img src="img/doran.webp" alt="" loading="lazy"></button><h3><span class="fa">کافه دوران</span><span class="en">Coffee Doran</span></h3><p><span class="fa">سایت و منوی دیجیتال با کد QR.</span><span class="en">Website and QR digital menu.</span></p></article><article><button class="shot" data-src="img/hanif.webp" aria-label="بزرگ‌نمایی تصویر"><img src="img/hanif.webp" alt="" loading="lazy"></button><h3><span class="fa">سایت حنیف ایرانیان</span><span class="en">Hanif Iranian website</span></h3><p><span class="fa">وب‌سایت شرکت مهندسی و ساخت.</span><span class="en">Website for an engineering and construction company.</span></p><a href="https://github.com/taleghani136511/hanif-iranian-construction-site" dir="ltr">GitHub</a></article></div></section>
+<section id="skills"><h2><span class="fa">مهارت‌ها</span><span class="en">Skills</span></h2><dl><dt><span class="fa">مدیریت ایمنی</span><span class="en">Safety management</span></dt><dd dir="ltr">HSE Plan, Risk Assessment, JSA, TBM, PPE</dd><dt><span class="fa">بازرسی و مستندسازی</span><span class="en">Inspection and documentation</span></dt><dd dir="ltr">IMS Checklists, Non-conformance Reports, Contractor Assessment</dd><dt><span class="fa">ابزارهای دیجیتال</span><span class="en">Digital tools</span></dt><dd dir="ltr">HSE Apps, AI Tools, QR</dd></dl></section>
+<section id="contact"><h2><span class="fa">تماس</span><span class="en">Contact</span></h2><p>Email: <a dir="ltr" href="mailto:taleghani136511@gmail.com">taleghani136511@gmail.com</a></p><p>Instagram: <a dir="ltr" href="https://instagram.com/taleghani.hse">@taleghani.hse</a></p></section>
+<footer>© 2026 Hosein Taleghani</footer></main>
+<dialog id="d"><img alt=""></dialog>
+<script>
+const $=s=>document.querySelector(s),r=document.documentElement,b=$('#lang'),d=$('#d');
+b.onclick=()=>{const en=r.lang==='fa';r.lang=en?'en':'fa';r.dir=en?'ltr':'rtl';b.textContent=en?'فا':'EN'};
+document.querySelectorAll('.shot').forEach(s=>s.onclick=()=>{d.querySelector('img').src=s.dataset.src;d.showModal()});
+d.onclick=()=>d.close();
+const g=$('#burger'),m=$('#menu');g.onclick=()=>g.setAttribute('aria-expanded',m.classList.toggle('open'));m.onclick=()=>{m.classList.remove('open');g.setAttribute('aria-expanded',false)};
+</script></body></html>

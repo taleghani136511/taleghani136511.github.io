@@ -62,3 +62,6 @@ html[lang="en"] .tm{direction:ltr}
 .tour-reg .ph2{display:block;margin:0 0 14px;color:var(--gold-hi);font-size:1.3rem;font-weight:700;letter-spacing:.06em;direction:ltr;font-variant-numeric:tabular-nums}
 .tour-reg p{margin:0 0 6px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.tour-page{animation:none}.tm.live .tm-h::after{animation:none}}
+
+.chip-tour{display:inline-flex;align-items:center;gap:6px;border-color:var(--gold);color:var(--gold-hi)}
+.chip-tour .ic{width:16px;height:16px}

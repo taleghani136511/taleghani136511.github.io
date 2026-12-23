@@ -176,6 +176,13 @@
     var dock=document.querySelector(".dock"),map=document.getElementById("dMap");
     var b=el("button");b.id="dTour";b.type="button";b.innerHTML=DOCK;b.setAttribute("aria-label",TX[lang].open);
     b.onclick=open;if(dock)dock.insertBefore(b,map||null);
+    function chip(){
+      var ul=document.getElementById("chips");if(!ul||ul.querySelector(".chip-tour"))return;
+      var li=el("li"),c=el("button","chip chip-tour");c.type="button";c.innerHTML=DOCK;c.appendChild(el("span",null,TX[lang].open));
+      c.onclick=open;li.appendChild(c);ul.insertBefore(li,ul.firstChild);
+    }
+    var cu=document.getElementById("chips");
+    if(cu){chip();new MutationObserver(function(){lang=L();chip()}).observe(cu,{childList:true})}
     document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!page.hidden)close()});
     new MutationObserver(function(){lang=L();b.setAttribute("aria-label",TX[lang].open);if(!page.hidden){var y=page.scrollTop;build();page.scrollTop=y}}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   }

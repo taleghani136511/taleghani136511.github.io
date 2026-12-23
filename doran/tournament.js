@@ -1,5 +1,6 @@
-/* Doran backgammon tournament. Data lives in tournament.json (names, photos, scores, status). */
+/* Doran backgammon tournament. Static text lives in tournament.json; live players, draw and scores come from the API (admin page: API/admin). */
 (function(){
+  var API="https://coffee-doran-api.taleghani136511.workers.dev";
   var TRO='<svg class="tro" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8h20v10a10 10 0 0 1-20 0z"/><path d="M14 12H7a6 6 0 0 0 7 8M34 12h7a6 6 0 0 1-7 8"/><path d="M24 28v7M19 35h10M16 41h16"/></svg>';
   var DOCK='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8 20h8M10 17h4"/></svg>';
   var BACK='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
@@ -34,7 +35,7 @@
   function pick(o){if(!o)return"";return(lang==="en"&&o.en)?o.en:(o.fa||"")}
   function nf(v){return new Intl.NumberFormat(lang==="fa"?"fa-IR":"en-US").format(v)}
   function num(v){return typeof v==="number"&&isFinite(v)}
-  function okPhoto(p){return typeof p==="string"&&/^img\/[A-Za-z0-9_\-\/.]+$/.test(p)&&p.indexOf("..")<0}
+  function okPhoto(p){if(typeof p!=="string")return false;if(p.indexOf(API+"/photo/")===0)return/^[A-Za-z0-9_\-\/.:?=]+$/.test(p);return/^img\/[A-Za-z0-9_\-\/.]+$/.test(p)&&p.indexOf("..")<0}
   function pname(i){var p=T.players&&T.players[i];return p&&typeof p.name==="string"?p.name.trim():""}
   /* bracket model */
   function mt(r,k){var a=T.matches&&T.matches[r];return(a&&a[k])||{status:"upcoming"}}
@@ -166,7 +167,7 @@
     page.scrollTop=0;
     requestAnimationFrame(function(){sc.scrollLeft=Math.max(0,(sc.scrollWidth-sc.clientWidth)/2)});
   }
-  function open(){page.hidden=false;lang=L();build();var b=page.querySelector(".round");if(b)b.focus()}
+  function open(){page.hidden=false;lang=L();build();refresh();var b=page.querySelector(".round");if(b)b.focus()}
   function close(){page.hidden=true}
   function init(){
     if(!T||T.enabled===false)return;
@@ -186,5 +187,18 @@
     document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!page.hidden)close()});
     new MutationObserver(function(){lang=L();b.setAttribute("aria-label",TX[lang].open);if(!page.hidden){var y=page.scrollTop;build();page.scrollTop=y}}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   }
-  fetch("tournament.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){T=d;init()}).catch(function(){});
+  var BASE=null,LAST="";
+  function merge(st){
+    var d=JSON.parse(JSON.stringify(BASE));
+    if(st&&st.players&&st.matches){d.players=st.players;d.matches=st.matches;if(st.status)d.status=st.status}
+    return d;
+  }
+  function refresh(){
+    return fetch(API+"/api/state",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(st){
+      var k=JSON.stringify(st);if(k===LAST)return;LAST=k;
+      T=merge(st);
+      if(page&&!page.hidden){var y=page.scrollTop,sc=page.querySelector(".tour-scroll"),x=sc?sc.scrollLeft:0;build();var n=page.querySelector(".tour-scroll");page.scrollTop=y;if(n)requestAnimationFrame(function(){n.scrollLeft=x})}
+    }).catch(function(){});
+  }
+  fetch("tournament.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){BASE=d;T=d;return refresh().then(function(){},function(){})}).then(function(){init();setInterval(function(){if(page&&!page.hidden&&!document.hidden)refresh()},10000)}).catch(function(){});
 })();

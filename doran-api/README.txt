@@ -1,0 +1,1 @@
+Cloudflare Worker (Durable Object) behind the Doran tournament: live players, automatic draw, scores. Build: python3 build.py -> worker.js. Admin page: /admin on the worker. The admin PIN is a Worker secret (ADMIN_PIN), not stored here.

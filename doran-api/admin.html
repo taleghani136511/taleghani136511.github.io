@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1b110c">
+<title>مدیریت مسابقات دوران</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css">
+<style>
+:root{--bg:#1b110c;--card:#2a1c14;--card2:#35241a;--line:#4a3426;--fg:#f3e7d6;--muted:#b9a68e;--gold:#d9b27c;--red:#e0584a;--green:#6fbf73}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Vazirmatn",system-ui,sans-serif;line-height:1.6;padding:0 0 env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:5;background:#1b110ceb;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
+header b{font-size:1.05rem;color:var(--gold)}
+main{max-width:560px;margin:0 auto;padding:14px 14px 80px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:0 0 14px}
+h2{margin:0 0 10px;font-size:1rem;color:var(--gold)}
+button,input{font:inherit;color:inherit}
+button{border:0;border-radius:14px;padding:12px 16px;background:var(--card2);cursor:pointer;min-height:46px}
+button:active{transform:scale(.97)}
+.pri{background:linear-gradient(135deg,#e6c38f,#b98a54);color:#2a1a10;font-weight:700}
+.dng{background:#4a2420;color:#ffb4a8}
+.ghost{background:transparent;border:1px solid var(--line)}
+button:disabled{opacity:.4}
+input[type=text],input[type=password]{width:100%;background:#1b110c;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:46px;outline:none}
+input:focus{border-color:var(--gold)}
+.row{display:flex;gap:8px;align-items:center}
+.row>input{flex:1}
+.pl{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.pl:first-of-type{border-top:0}
+.av{width:48px;height:48px;border-radius:50%;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;flex:none;font-size:1.1rem;color:var(--gold);padding:0}
+.av img{width:100%;height:100%;object-fit:cover}
+.pl input{flex:1;min-width:0;background:transparent;border:1px solid transparent;padding:8px}
+.pl input:focus{background:#1b110c;border-color:var(--gold)}
+.x{padding:8px 12px;min-height:40px;background:transparent;color:#ff9b8c}
+.bar{height:8px;background:#1b110c;border-radius:9px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#b98a54,#e6c38f)}
+.m{border:1px solid var(--line);border-radius:16px;padding:10px;margin:0 0 10px;background:var(--card2)}
+.m.live{border-color:var(--red)}.m.done{border-color:#7a6038}
+.m.wait{opacity:.5}
+.mh{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin:0 0 6px}
+.side{display:flex;align-items:center;gap:8px;padding:6px 0}
+.side .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.side.w .nm{color:var(--gold);font-weight:700}
+.sc{font-size:1.5rem;font-weight:800;min-width:34px;text-align:center}
+.sb{width:50px;min-height:50px;padding:0;font-size:1.4rem}
+.sm{width:44px;min-height:44px;padding:0;font-size:1.3rem;background:transparent;border:1px solid var(--line)}
+.tools{display:flex;gap:8px;margin-top:6px}
+.tools button{flex:1;min-height:38px;font-size:.85rem;padding:6px}
+.note{color:var(--muted);font-size:.85rem;margin:6px 0 0}
+.toast{position:fixed;bottom:18px;inset-inline:16px;margin:auto;max-width:420px;background:#000d;border:1px solid var(--line);padding:12px 14px;border-radius:14px;text-align:center;z-index:9}
+.err{color:#ff9b8c}
+[hidden]{display:none!important}
+.chk{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.sw{width:54px;height:30px;border-radius:20px;background:#1b110c;border:1px solid var(--line);position:relative;padding:0;min-height:30px}
+.sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:var(--muted);transition:.2s}
+.sw.on{background:#3d5b3c}.sw.on::after{inset-inline-start:27px;background:#bff0c0}
+</style>
+</head>
+<body>
+<header><b>مدیریت مسابقات دوران</b><button id="out" class="ghost" hidden style="min-height:36px;padding:4px 12px">خروج</button></header>
+<main>
+ <section id="login">
+  <h2>ورود</h2>
+  <input id="pin" type="password" autocomplete="current-password" placeholder="رمز مدیر" dir="ltr">
+  <p id="lerr" class="err note" hidden></p>
+  <div style="margin-top:10px"><button id="lgo" class="pri" style="width:100%">ورود</button></div>
+ </section>
+ <div id="app" hidden>
+  <section>
+   <h2>وضعیت</h2>
+   <div id="stat"></div>
+   <div class="bar"><i id="fill"></i></div>
+   <div class="chk" id="regRow"><span>ثبت‌نام باز باشد</span><button class="sw" id="reg" aria-label="ثبت‌نام"></button></div>
+   <div style="margin-top:12px" id="drawBox"></div>
+  </section>
+  <section id="plSec">
+   <h2>بازیکنان</h2>
+   <div class="row" id="addRow"><input id="newName" type="text" maxlength="40" placeholder="نام بازیکن جدید"><button id="add" class="pri">افزودن</button></div>
+   <div id="pls" style="margin-top:8px"></div>
+   <p class="note">روی دایره‌ی هر بازیکن بزنید تا عکس بگذارید.</p>
+  </section>
+  <section id="mSec" hidden>
+   <h2>بازی‌ها</h2>
+   <div id="ms"></div>
+  </section>
+  <section>
+   <h2>پایان</h2>
+   <button id="wipe" class="dng" style="width:100%">پاک‌کردن همه‌ی اطلاعات مسابقه</button>
+  </section>
+ </div>
+</main>
+<div class="toast" id="toast" hidden></div>
+<input type="file" id="file" accept="image/*" hidden>
+<script>
+(function(){
+"use strict";
+var WINS=7,PIN="",S=null,photoFor=null,armed={};
+var $=function(i){return document.getElementById(i)};
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+function nf(v){return new Intl.NumberFormat("fa-IR").format(v)}
+function toast(m,bad){var t=$("toast");t.textContent=m;t.className="toast"+(bad?" err":"");t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){t.hidden=true},2600)}
+function store(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)||""}catch(e){return""}}
+var q=Promise.resolve();
+function api(body){ // serialized so quick taps never race
+  var p=q.then(function(){return fetch("/api/admin",{method:"POST",headers:{"Authorization":"Bearer "+PIN,"Content-Type":"application/json"},body:JSON.stringify(body)})
+   .then(function(r){return r.json().then(function(j){if(!r.ok){var e=new Error(j.error||"خطا");e.status=r.status;throw e}return j})})});
+  q=p.catch(function(){});return p;
+}
+function act(body,okMsg){return api(body).then(function(s){S=s;render();if(okMsg)toast(okMsg)}).catch(function(e){if(e.status===401){logout();return}toast(e.message,true)})}
+function logout(){PIN="";store("dpin",null);$("app").hidden=true;$("login").hidden=false;$("out").hidden=true}
+function enter(){$("login").hidden=true;$("app").hidden=false;$("out").hidden=false}
+function tryLogin(p,silent){
+  PIN=p;
+  return api({action:"login"}).then(function(s){store("dpin",p);S=s;enter();render()}).catch(function(e){
+    if(!silent){$("lerr").textContent=e.message;$("lerr").hidden=false}
+    if(e.status===401)store("dpin",null);
+  });
+}
+$("lgo").onclick=function(){var v=$("pin").value.trim();if(v)tryLogin(v)};
+$("pin").onkeydown=function(e){if(e.key==="Enter")$("lgo").click()};
+$("out").onclick=logout;
+$("add").onclick=function(){var v=$("newName").value.trim();if(!v)return;$("newName").value="";act({action:"add",name:v})};
+$("newName").onkeydown=function(e){if(e.key==="Enter")$("add").click()};
+$("reg").onclick=function(){act({action:"reg",open:!S.regOpen})};
+function twoTap(id,btn,label,armLabel,fn){
+  if(armed[id]){btn.textContent=armLabel;btn.className=btn.className.replace("pri","dng");}
+  btn.textContent=armed[id]?armLabel:label;
+  btn.onclick=function(){
+    if(!armed[id]){armed[id]=1;render();setTimeout(function(){armed[id]=0;render()},4000);return}
+    armed[id]=0;fn();
+  };
+}
+$("wipe").onclick=function(){
+  if(!armed.wipe){armed.wipe=1;$("wipe").textContent="مطمئنی؟ دوباره بزن تا همه چیز پاک شود";setTimeout(function(){armed.wipe=0;$("wipe").textContent="پاک‌کردن همه‌ی اطلاعات مسابقه"},4000);return}
+  armed.wipe=0;$("wipe").textContent="پاک‌کردن همه‌ی اطلاعات مسابقه";act({action:"wipe"},"پاک شد");
+};
+$("file").onchange=function(){
+  var f=this.files&&this.files[0],id=photoFor;this.value="";if(!f||!id)return;
+  var url=URL.createObjectURL(f),im=new Image();
+  im.onload=function(){
+    var c=document.createElement("canvas");c.width=c.height=256;var x=c.getContext("2d"),s=Math.min(im.width,im.height);
+    x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,256,256);URL.revokeObjectURL(url);
+    c.toBlob(function(b){
+      toast("در حال ارسال عکس…");
+      q=q.then(function(){return fetch("/api/photo?id="+encodeURIComponent(id),{method:"POST",headers:{"Authorization":"Bearer "+PIN},body:b}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||"خطا");S=j;render();toast("عکس ذخیره شد")})})}).catch(function(e){toast(e.message,true)});
+    },"image/jpeg",.82);
+  };
+  im.onerror=function(){toast("این فایل عکس نیست",true)};im.src=url;
+};
+function avatar(p){
+  var b=el("button","av");b.type="button";b.setAttribute("aria-label","عکس "+p.name);
+  if(p.photo){var i=new Image();i.alt="";i.src=p.photo;b.appendChild(i)}else b.textContent=p.name.charAt(0)||"+";
+  b.onclick=function(){photoFor=p.id;$("file").click()};return b;
+}
+function nameOf(i){var p=S.players[i];return p&&p.name?p.name:""}
+function win(r,k){
+  var m=S.matches[r][k];if(m.status!=="done"||m.sa===m.sb)return null;
+  var p=parts(r,k);return m.sa>m.sb?p[0]:p[1];
+}
+function parts(r,k){
+  if(r==="r16")return S.drawn?[2*k,2*k+1]:[null,null];
+  var f={qf:"r16",sf:"qf",final:"sf"}[r];return[win(f,2*k),win(f,2*k+1)];
+}
+var RN={r16:"یک‌شانزدهم نهایی",qf:"یک‌چهارم نهایی",sf:"نیمه‌نهایی",final:"فینال"};
+function render(){
+  var n=S.players.filter(function(p){return p.name}).length;
+  $("stat").textContent=nf(n)+" از "+nf(16)+" نفر ثبت‌نام کرده‌اند · "+S.status.fa;
+  $("fill").style.width=Math.round(n/16*100)+"%";
+  var rg=$("reg");rg.className="sw"+(S.regOpen?" on":"");$("regRow").hidden=S.drawn;
+  /* draw box */
+  var d=$("drawBox");d.textContent="";
+  if(!S.drawn){
+    var b=el("button","pri");b.style.width="100%";b.disabled=n!==16;
+    twoTap("draw",b,"قرعه‌کشی خودکار","مطمئنی؟ دوباره بزن تا قرعه انجام شود",function(){act({action:"draw"},"قرعه‌کشی انجام شد")});
+    d.appendChild(b);
+    d.appendChild(el("p","note",n===16?"قرعه با تولید تصادفی امن انجام می‌شود و هیچ‌کس دستی در آن دخالت ندارد.":"برای قرعه‌کشی باید دقیقاً ۱۶ بازیکن ثبت شده باشد."));
+  }else{
+    d.appendChild(el("p","note","قرعه‌کشی انجام شد: "+new Date(S.drawAt).toLocaleString("fa-IR")));
+    var u=el("button","ghost");u.style.width="100%";
+    twoTap("undraw",u,"لغو قرعه و پاک‌کردن نتیجه‌ها","مطمئنی؟ دوباره بزن",function(){act({action:"undraw"},"قرعه لغو شد")});
+    d.appendChild(u);
+  }
+  /* players */
+  var pls=$("pls");pls.textContent="";
+  S.players.forEach(function(p,i){
+    if(!p.name)return;
+    var r=el("div","pl");r.appendChild(avatar(p));
+    var inp=el("input");inp.type="text";inp.value=p.name;inp.maxLength=40;
+    inp.onchange=function(){var v=inp.value.trim();if(!v){inp.value=p.name;return}if(v!==p.name)act({action:"rename",id:p.id,name:v},"ذخیره شد")};
+    r.appendChild(inp);
+    if(S.drawn){r.appendChild(el("span","note",nf(i+1)))}
+    else{var x=el("button","x","حذف");x.type="button";x.onclick=function(){if(!armed["r"+p.id]){armed["r"+p.id]=1;x.textContent="مطمئنی؟";setTimeout(function(){armed["r"+p.id]=0;x.textContent="حذف"},3000);return}act({action:"remove",id:p.id})};r.appendChild(x)}
+    pls.appendChild(r);
+  });
+  $("addRow").hidden=S.drawn||n>=16;
+  /* matches */
+  $("mSec").hidden=!S.drawn;
+  var ms=$("ms");ms.textContent="";
+  if(S.drawn)["r16","qf","sf","final"].forEach(function(r){
+    var h=el("p","note",RN[r]);h.style.fontWeight="700";h.style.color="var(--gold)";ms.appendChild(h);
+    S.matches[r].forEach(function(m,k){
+      var p=parts(r,k),ready=p[0]!=null&&p[1]!=null;
+      var c=el("div","m "+(m.status==="live"?"live":m.status==="done"?"done":"")+(ready?"":" wait"));
+      var hd=el("div","mh");hd.appendChild(el("span",null,"بازی "+nf(k+1)));hd.appendChild(el("span",null,m.status==="live"?"در حال بازی":m.status==="done"?"تمام شد":ready?"شروع نشده":"منتظر نتیجه‌ی بازی قبل"));c.appendChild(hd);
+      var w=win(r,k);
+      [["a",0,"sa"],["b",1,"sb"]].forEach(function(sd){
+        var pi=p[sd[1]],row=el("div","side"+(w!=null&&w===pi?" w":""));
+        row.appendChild(el("span","nm",pi!=null?nameOf(pi):"؟"));
+        if(ready){
+          var mi=el("button","sm","−");mi.type="button";mi.onclick=function(){act({action:"score",r:r,k:k,side:sd[0],delta:-1})};
+          var sc=el("span","sc",nf(m[sd[2]]||0));
+          var pl=el("button","sb pri","+");pl.type="button";pl.disabled=m.status==="done"&&w===pi;
+          pl.onclick=function(){act({action:"score",r:r,k:k,side:sd[0],delta:1})};
+          row.appendChild(mi);row.appendChild(sc);row.appendChild(pl);
+        }
+        c.appendChild(row);
+      });
+      if(ready){
+        var t=el("div","tools");
+        if(m.status==="upcoming"){var l=el("button",null,"شروع بازی");l.type="button";l.onclick=function(){act({action:"live",r:r,k:k})};t.appendChild(l)}
+        if(m.status!=="upcoming"){var rs=el("button","ghost","صفر کردن این بازی");rs.type="button";rs.onclick=function(){if(!armed["m"+r+k]){armed["m"+r+k]=1;rs.textContent="مطمئنی؟";setTimeout(function(){armed["m"+r+k]=0;rs.textContent="صفر کردن این بازی"},3000);return}act({action:"resetMatch",r:r,k:k})};t.appendChild(rs)}
+        c.appendChild(t);
+      }
+      ms.appendChild(c);
+    });
+  });
+}
+var saved=load("dpin");if(saved)tryLogin(saved,true);
+})();
+</script>
+</body>
+</html>

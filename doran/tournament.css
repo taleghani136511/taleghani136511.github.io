@@ -1,0 +1,64 @@
+/* Doran backgammon tournament: dock button + full-screen page + knockout bracket */
+.tour-page{position:fixed;inset:0;z-index:42;background:var(--bg);overflow:auto;animation:slide .3s ease}
+.tour-page[hidden]{display:none}
+.tour-in{max-width:760px;margin:0 auto;padding:max(14px,calc(env(safe-area-inset-top,0px) + 10px)) max(16px,env(safe-area-inset-left,0px)) max(40px,calc(env(safe-area-inset-bottom,0px) + 28px))}
+.tour-bar{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.tour-bar .round svg{transform:none}
+html[dir="rtl"] .tour-bar .round svg{transform:scaleX(-1)}
+.tour-bar b{font-size:1rem;color:var(--gold-hi)}
+.tour-hero{text-align:center;padding:10px 0 4px}
+.tour-hero .tro{width:64px;height:64px;color:var(--gold);margin:0 auto 6px;display:block}
+.tour-hero h2{margin:0;font-size:1.5rem;color:var(--fg)}
+html[lang="en"] .tour-hero h2{font-family:var(--serif);font-weight:500;font-size:1.8rem}
+.tour-hero p{margin:6px 0 12px;color:var(--muted)}
+.tour-chip{display:inline-block;padding:4px 16px;border-radius:999px;border:1px solid rgba(236,208,154,.4);background:var(--grad);font-weight:700;font-size:.9rem}
+.tour-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+@media(min-width:620px){.tour-facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tour-fact{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center}
+.tour-fact b{display:block;color:var(--gold-hi);font-size:1.15rem;line-height:1.4;font-variant-numeric:tabular-nums}
+.tour-fact span{color:var(--muted);font-size:.8rem}
+.tour-cap{margin:0 0 6px;display:flex;justify-content:space-between;color:var(--muted);font-size:.88rem}
+.tour-barwrap{height:8px;border-radius:99px;background:var(--card2);border:1px solid var(--line);overflow:hidden}
+.tour-barwrap i{display:block;height:100%;background:var(--grad);border-radius:99px;min-width:0}
+.tour-sec{margin-top:28px}
+.tour-sec h3{margin:0 0 12px;font-size:1.15rem;color:var(--gold-hi)}
+html[lang="en"] .tour-sec h3{font-family:var(--serif);font-weight:500;font-size:1.35rem}
+.tour-note{margin:0 0 10px;color:var(--muted);font-size:.85rem}
+.tour-scroll{direction:ltr;overflow-x:auto;overflow-y:hidden;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#14100b,#0d0906);scrollbar-width:thin;scrollbar-color:var(--gold) transparent;-webkit-overflow-scrolling:touch}
+.tour-br{position:relative}
+.tour-br svg.lines{position:absolute;inset:0;pointer-events:none}
+.tour-br svg.lines path{fill:none;stroke:var(--line);stroke-width:2}
+.tour-br svg.lines path.win{stroke:var(--gold)}
+.tm{position:absolute;width:156px;height:76px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden;direction:rtl}
+html[lang="en"] .tm{direction:ltr}
+.tm.live{border-color:#e0584a;box-shadow:0 0 0 2px rgba(224,88,74,.25)}
+.tm.done{border-color:rgba(201,161,90,.5)}
+.tm-h{display:flex;justify-content:space-between;align-items:center;height:16px;padding:0 8px;background:var(--card2);color:var(--muted);font-size:.64rem;line-height:16px}
+.tm.live .tm-h{color:#ff9d92}
+.tm.live .tm-h::after{content:"";width:6px;height:6px;border-radius:50%;background:#e0584a;animation:tourp 1.2s infinite}
+@keyframes tourp{50%{opacity:.25}}
+.tm-r{display:flex;align-items:center;gap:6px;height:29px;padding:0 6px;font-size:.78rem}
+.tm-r+.tm-r{border-top:1px solid var(--line)}
+.tm-r .av{flex:none;width:22px;height:22px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line);color:var(--gold);font-size:.7rem;font-weight:700}
+.tm-r .av img{width:100%;height:100%;object-fit:cover;display:block}
+.tm-r .nm2{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm-r.empty .nm2{color:var(--muted);opacity:.7}
+.tm-r.empty .av{border-style:dashed}
+.tm-r .sc{flex:none;min-width:18px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.tm-r.w{background:rgba(201,161,90,.14)}
+.tm-r.w .nm2{color:var(--gold-hi);font-weight:700}
+.tm-r.l{opacity:.55}
+.tour-champ{position:absolute;text-align:center;direction:rtl;width:156px;color:var(--gold)}
+.tour-champ svg{width:44px;height:44px;display:block;margin:0 auto 2px}
+.tour-champ small{display:block;color:var(--muted);font-size:.7rem}
+.tour-champ b{display:block;color:var(--gold-hi);font-size:.85rem}
+.tour-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;color:var(--muted);font-size:.8rem}
+.tour-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:-1px}
+.tour-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tour-list li{display:flex;gap:10px;align-items:baseline}
+.tour-list li::before{content:"";flex:none;width:7px;height:7px;background:var(--gold);transform:rotate(45deg) translateY(-2px)}
+.tour-reg{text-align:center}
+.tour-reg .who2{margin:6px 0 4px;font-weight:700;font-size:1.1rem}
+.tour-reg .ph2{display:block;margin:0 0 14px;color:var(--gold-hi);font-size:1.3rem;font-weight:700;letter-spacing:.06em;direction:ltr;font-variant-numeric:tabular-nums}
+.tour-reg p{margin:0 0 6px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.tour-page{animation:none}.tm.live .tm-h::after{animation:none}}

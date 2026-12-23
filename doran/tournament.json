@@ -1,0 +1,176 @@
+{
+ "enabled": true,
+ "title": {
+  "fa": "مسابقات تخته نرد دوران",
+  "en": "Doran Backgammon Tournament"
+ },
+ "lede": {
+  "fa": "۱۶ بازیکن، جدول حذفی، یک قهرمان.",
+  "en": "16 players, a knockout bracket, one champion."
+ },
+ "status": {
+  "fa": "ثبت‌نام باز است",
+  "en": "Registration open"
+ },
+ "fee": 1000000,
+ "size": 16,
+ "winsToTake": 7,
+ "contact": {
+  "name": {
+   "fa": "حمید عرب‌خانی",
+   "en": "Hamid Arabkhani"
+  },
+  "phone": "09127661104"
+ },
+ "players": [
+  {
+   "name": "",
+   "photo": ""
+  },
+  {
+   "name": "",
+   "photo": ""
+  },
+  {
+   "name": "",
+   "photo": ""
+  },
+  {
+   "name": "",
+   "photo": ""
+  },
+  {
+   "name": "",
+   "photo": ""
+  },
+  {
+   "name": "",
+   "photo": ""
+  },
+  {
+   "name": "",
+   "photo": ""
+  },
+  {
+   "name": "",
+   "photo": ""
+  },
+  {
+   "name": "",
+   "photo": ""
+  },
+  {
+   "name": "",
+   "photo": ""
+  },
+  {
+   "name": "",
+   "photo": ""
+  },
+  {
+   "name": "",
+   "photo": ""
+  },
+  {
+   "name": "",
+   "photo": ""
+  },
+  {
+   "name": "",
+   "photo": ""
+  },
+  {
+   "name": "",
+   "photo": ""
+  },
+  {
+   "name": "",
+   "photo": ""
+  }
+ ],
+ "matches": {
+  "r16": [
+   {
+    "sa": null,
+    "sb": null,
+    "status": "upcoming"
+   },
+   {
+    "sa": null,
+    "sb": null,
+    "status": "upcoming"
+   },
+   {
+    "sa": null,
+    "sb": null,
+    "status": "upcoming"
+   },
+   {
+    "sa": null,
+    "sb": null,
+    "status": "upcoming"
+   },
+   {
+    "sa": null,
+    "sb": null,
+    "status": "upcoming"
+   },
+   {
+    "sa": null,
+    "sb": null,
+    "status": "upcoming"
+   },
+   {
+    "sa": null,
+    "sb": null,
+    "status": "upcoming"
+   },
+   {
+    "sa": null,
+    "sb": null,
+    "status": "upcoming"
+   }
+  ],
+  "qf": [
+   {
+    "sa": null,
+    "sb": null,
+    "status": "upcoming"
+   },
+   {
+    "sa": null,
+    "sb": null,
+    "status": "upcoming"
+   },
+   {
+    "sa": null,
+    "sb": null,
+    "status": "upcoming"
+   },
+   {
+    "sa": null,
+    "sb": null,
+    "status": "upcoming"
+   }
+  ],
+  "sf": [
+   {
+    "sa": null,
+    "sb": null,
+    "status": "upcoming"
+   },
+   {
+    "sa": null,
+    "sb": null,
+    "status": "upcoming"
+   }
+  ],
+  "final": [
+   {
+    "sa": null,
+    "sb": null,
+    "status": "upcoming"
+   }
+  ]
+ }
+}
